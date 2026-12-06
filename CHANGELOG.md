@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-06
+
 ### Added
 
 - HomGar / RainPoint cloud integration: valves (one device per port, on/off with the configured duration, last watering volume, battery) and soil, weather and rain probes found from the account.
@@ -24,4 +26,5 @@ the notes of the version's GitHub Release.
 
 - The template demo devices (weather, switch, light, plug, motion sensor, camera), the Open-Meteo example and their tests.
 
-[Unreleased]: https://github.com/gboulvin/gladys-homgar-rainpoint/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-homgar-rainpoint/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-homgar-rainpoint/releases/tag/v1.1.0
