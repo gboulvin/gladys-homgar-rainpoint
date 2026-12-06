@@ -3,79 +3,152 @@
   "type": "device",
   "name": "HomGar / RainPoint",
   "description": {
-    "en": "RainPoint and HomGar irrigation timers: valves, programs, soil and rain sensors, battery",
-    "fr": "Intégration HomGar / RainPoint pour Gladys Assistant.",
-    "de": "HomGar / RainPoint-Integration für Gladys Assistant.",
-    "es": "Integración de HomGar / RainPoint para Gladys Assistant."
+    "en": "RainPoint and HomGar irrigation timers: valves, soil and rain sensors, battery",
+    "fr": "Minuteries d'arrosage RainPoint et HomGar : vannes, capteurs de sol et de pluie, pile",
+    "de": "RainPoint- und HomGar-Bewässerungsuhren: Ventile, Boden- und Regensensoren, Batterie",
+    "es": "Programadores de riego RainPoint y HomGar: válvulas, sensores de suelo y lluvia, pila"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-homgar-rainpoint:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-homgar-rainpoint/main/cover.png",
   "categories": ["appliances"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Your HomGar account",
+        "fr": "Votre compte HomGar",
+        "de": "Dein HomGar-Konto",
+        "es": "Tu cuenta HomGar"
       },
-      "links": [
+      "description": {
+        "en": "Use the account of the HomGar or RainPoint Smart+ app. The vendor has no local API: everything goes through its cloud. Signing in here signs the mobile app out (one session per account).",
+        "fr": "Utilisez le compte de l'application HomGar ou RainPoint Smart+. Le fabricant n'a pas d'API locale : tout passe par son cloud. Se connecter ici déconnecte l'application mobile (une session par compte).",
+        "de": "Verwende das Konto der App HomGar oder RainPoint Smart+. Der Hersteller hat keine lokale API: alles läuft über seine Cloud. Die Anmeldung hier meldet die Mobil-App ab (eine Sitzung pro Konto).",
+        "es": "Usa la cuenta de la app HomGar o RainPoint Smart+. El fabricante no tiene API local: todo pasa por su nube. Iniciar sesión aquí cierra la sesión de la app móvil (una sesión por cuenta)."
+      }
+    },
+    {
+      "key": "app_type",
+      "type": "select",
+      "label": {
+        "en": "Application",
+        "fr": "Application",
+        "de": "Anwendung",
+        "es": "Aplicación"
+      },
+      "required": true,
+      "default": "homgar",
+      "options": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "value": "homgar",
+          "label": {
+            "en": "HomGar",
+            "fr": "HomGar",
+            "de": "HomGar",
+            "es": "HomGar"
+          }
+        },
+        {
+          "value": "rainpoint",
+          "label": {
+            "en": "RainPoint Smart+",
+            "fr": "RainPoint Smart+",
+            "de": "RainPoint Smart+",
+            "es": "RainPoint Smart+"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "email",
+      "type": "string",
+      "label": {
+        "en": "Email",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "placeholder": {
+        "en": "e.g. me@example.com",
+        "fr": "ex. moi@exemple.fr",
+        "de": "z. B. ich@beispiel.de",
+        "es": "p. ej. yo@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "key": "area_code",
+      "type": "string",
+      "label": {
+        "en": "Country calling code",
+        "fr": "Indicatif du pays",
+        "de": "Landesvorwahl",
+        "es": "Prefijo del país"
+      },
+      "description": {
+        "en": "The calling code chosen at sign-up, without the plus sign.",
+        "fr": "L'indicatif choisi à l'inscription, sans le signe plus.",
+        "de": "Die bei der Anmeldung gewählte Vorwahl, ohne Pluszeichen.",
+        "es": "El prefijo elegido al registrarte, sin el signo más."
+      },
+      "placeholder": {
+        "en": "e.g. 33",
+        "fr": "ex. 33",
+        "de": "z. B. 49",
+        "es": "p. ej. 34"
+      },
+      "required": true,
+      "default": "33"
+    },
+    {
+      "key": "default_duration",
+      "type": "number",
+      "label": {
+        "en": "Watering duration (min)",
+        "fr": "Durée d'arrosage (min)",
+        "de": "Bewässerungsdauer (Min.)",
+        "es": "Duración del riego (min)"
+      },
+      "description": {
+        "en": "How long a valve stays open when switched on from Gladys.",
+        "fr": "Durée d'ouverture d'une vanne allumée depuis Gladys.",
+        "de": "Wie lange ein Ventil offen bleibt, wenn es in Gladys eingeschaltet wird.",
+        "es": "Tiempo que una válvula permanece abierta al encenderla desde Gladys."
+      },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": 10,
+      "min": 1,
+      "max": 240
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the cloud is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du cloud, en secondes (une minute minimum).",
+        "de": "Wie oft die Cloud gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de la nube, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
@@ -85,95 +158,327 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "timeout_seconds": 60
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "watering_started",
+      "label": {
+        "en": "Watering started",
+        "fr": "Arrosage démarré",
+        "de": "Bewässerung gestartet",
+        "es": "Riego iniciado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A valve started watering.",
+        "fr": "Une vanne a commencé à arroser.",
+        "de": "Ein Ventil hat mit der Bewässerung begonnen.",
+        "es": "Una válvula ha empezado a regar."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "name",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l'appareil",
+            "de": "Gerätename",
+            "es": "Nombre del dispositivo"
+          }
+        },
+        {
+          "key": "duration",
+          "type": "number",
+          "label": {
+            "en": "Duration (s)",
+            "fr": "Durée (s)",
+            "de": "Dauer (s)",
+            "es": "Duración (s)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "watering_stopped",
+      "label": {
+        "en": "Watering stopped",
+        "fr": "Arrosage terminé",
+        "de": "Bewässerung beendet",
+        "es": "Riego terminado"
+      },
+      "description": {
+        "en": "A valve stopped watering.",
+        "fr": "Une vanne a arrêté d'arroser.",
+        "de": "Ein Ventil hat die Bewässerung beendet.",
+        "es": "Una válvula ha dejado de regar."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l'appareil",
+            "de": "Gerätename",
+            "es": "Nombre del dispositivo"
+          }
+        },
+        {
+          "key": "volume",
+          "type": "number",
+          "label": {
+            "en": "Volume (L)",
+            "fr": "Volume (L)",
+            "de": "Menge (L)",
+            "es": "Volumen (L)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "low_battery",
+      "label": {
+        "en": "Low battery",
+        "fr": "Pile faible",
+        "de": "Batterie schwach",
+        "es": "Pila baja"
+      },
+      "description": {
+        "en": "A valve or sensor reports a low battery.",
+        "fr": "Une vanne ou un capteur signale une pile faible.",
+        "de": "Ein Ventil oder Sensor meldet eine schwache Batterie.",
+        "es": "Una válvula o sensor indica pila baja."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l'appareil",
+            "de": "Gerätename",
+            "es": "Nombre del dispositivo"
+          }
+        },
+        {
+          "key": "battery",
+          "type": "number",
+          "label": {
+            "en": "Battery (%)",
+            "fr": "Pile (%)",
+            "de": "Batterie (%)",
+            "es": "Pila (%)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "start_watering",
+      "label": {
+        "en": "Start watering",
+        "fr": "Démarrer l'arrosage",
+        "de": "Bewässerung starten",
+        "es": "Iniciar el riego"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Open a valve for a given time.",
+        "fr": "Ouvre une vanne pendant une durée donnée.",
+        "de": "Öffnet ein Ventil für eine bestimmte Zeit.",
+        "es": "Abre una válvula durante un tiempo dado."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Valve",
+            "fr": "Vanne",
+            "de": "Ventil",
+            "es": "Válvula"
+          },
+          "required": true
+        },
+        {
+          "key": "duration",
+          "type": "number",
+          "label": {
+            "en": "Duration (min)",
+            "fr": "Durée (min)",
+            "de": "Dauer (Min.)",
+            "es": "Duración (min)"
+          },
+          "description": {
+            "en": "Empty: the default duration of the configuration.",
+            "fr": "Vide : la durée par défaut de la configuration.",
+            "de": "Leer: die Standarddauer der Konfiguration.",
+            "es": "Vacío: la duración predeterminada de la configuración."
+          },
+          "min": 1,
+          "max": 240
+        }
+      ],
+      "outputs": [
+        {
+          "key": "started",
+          "type": "boolean",
+          "label": {
+            "en": "Watering started",
+            "fr": "Arrosage démarré",
+            "de": "Bewässerung gestartet",
+            "es": "Riego iniciado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "stop_watering",
+      "label": {
+        "en": "Stop watering",
+        "fr": "Arrêter l'arrosage",
+        "de": "Bewässerung stoppen",
+        "es": "Detener el riego"
+      },
+      "description": {
+        "en": "Close a valve right now.",
+        "fr": "Ferme une vanne immédiatement.",
+        "de": "Schließt ein Ventil sofort.",
+        "es": "Cierra una válvula de inmediato."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Valve",
+            "fr": "Vanne",
+            "de": "Ventil",
+            "es": "Válvula"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "stopped",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Watering stopped",
+            "fr": "Arrosage arrêté",
+            "de": "Bewässerung gestoppt",
+            "es": "Riego detenido"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_devices",
+      "label": {
+        "en": "Refresh the devices",
+        "fr": "Actualiser les appareils",
+        "de": "Geräte aktualisieren",
+        "es": "Actualizar los dispositivos"
+      },
+      "description": {
+        "en": "Read the HomGar cloud now.",
+        "fr": "Lit le cloud HomGar maintenant.",
+        "de": "Liest die HomGar-Cloud jetzt.",
+        "es": "Lee la nube HomGar ahora."
+      },
+      "timeout_seconds": 60,
+      "outputs": [
+        {
+          "key": "refreshed",
+          "type": "boolean",
+          "label": {
+            "en": "Refreshed",
+            "fr": "Actualisé",
+            "de": "Aktualisiert",
+            "es": "Actualizado"
+          }
+        },
+        {
+          "key": "devices",
+          "type": "number",
+          "label": {
+            "en": "Devices found",
+            "fr": "Appareils trouvés",
+            "de": "Gefundene Geräte",
+            "es": "Dispositivos encontrados"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "irrigation_status",
+      "label": {
+        "en": "Irrigation",
+        "fr": "Arrosage",
+        "de": "Bewässerung",
+        "es": "Riego"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Valves state, low batteries and a refresh button.",
+        "fr": "État des vannes, piles faibles et bouton d'actualisation.",
+        "de": "Ventilstatus, schwache Batterien und Aktualisierungsknopf.",
+        "es": "Estado de las válvulas, pilas bajas y botón de actualizar."
+      },
+      "icon": "droplet",
+      "action_timeout_seconds": 60
     }
   ]
 }

@@ -1,21 +1,27 @@
 # HomGar / RainPoint
 
-RainPoint and HomGar irrigation timers: valves, programs, soil and rain sensors, battery
+RainPoint and HomGar irrigation timers: valves, soil and rain sensors, battery.
 
 ## Installation
 
 1. In Gladys, open **Integrations**, then the external integrations store.
 2. Search for **HomGar / RainPoint** and click **Install**.
-3. Wait for the container to start: the integration shows up in the list.
+3. Wait for the container to start.
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Open the **Configuration** tab and fill in the account of the HomGar or RainPoint Smart+ app (application, email, password, country calling code without the plus sign), the default watering duration and the refresh interval. Use **Test the connection** to check the account. The vendor has no local API: everything goes through its cloud, and signing in here signs the mobile app out (one session per account).
 
-## Usage
+## Devices
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+The valves (one device per valve port: on/off switch, last watering volume, battery) and the probes (soil moisture or humidity, temperature, rain in mm, battery) are found automatically in the Discovery tab. Switching a valve on opens it for the configured duration.
 
-## Help
+## Scenes and dashboards
 
-A question or a problem? Ask on the [Gladys community forum](https://community.gladysassistant.com) or open an issue on the [GitHub repository](https://github.com/gboulvin/gladys-homgar-rainpoint/issues).
+**Triggers**: watering started, watering stopped, low battery (filter by device). **Actions**: start watering (duration in minutes), stop watering, refresh the devices. **Widget** _Irrigation_: state of the valves, number of low batteries and a refresh button.
+
+## Limits
+
+- Cloud only: no internet, no control.
+- Devices using the newer binary status format (Bluetooth-only models and some recent ones) are not decoded yet and are not listed.
+- The decoder follows the Home Assistant integration; it has not been checked against every model.

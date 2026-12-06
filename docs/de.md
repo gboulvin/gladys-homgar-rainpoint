@@ -1,21 +1,27 @@
 # HomGar / RainPoint
 
-HomGar / RainPoint-Integration für Gladys Assistant.
+RainPoint- und HomGar-Bewässerungsuhren: Ventile, Boden- und Regensensoren, Batterie.
 
 ## Installation
 
-1. Öffnen Sie in Gladys **Integrationen** und dann den Store für externe Integrationen.
-2. Suchen Sie **HomGar / RainPoint** und klicken Sie auf **Installieren**.
-3. Warten Sie, bis der Container gestartet ist: Die Integration erscheint in der Liste.
+1. Öffne in Gladys **Integrationen** und dann den Store für externe Integrationen.
+2. Suche **HomGar / RainPoint** und klicke auf **Installieren**.
+3. Warte, bis der Container gestartet ist.
 
 ## Konfiguration
 
-Öffnen Sie den Reiter **Konfiguration** der Integration und füllen Sie die angeforderten Felder aus. Jedes Feld wird direkt auf dem Bildschirm erklärt. Speichern Sie: Die Integration verbindet sich und zeigt ihren Status an.
+Öffne den Tab **Konfiguration** und trage das Konto der App HomGar oder RainPoint Smart+ ein (Anwendung, E-Mail, Passwort, Landesvorwahl ohne Pluszeichen) sowie die Standard-Bewässerungsdauer und das Aktualisierungsintervall. **Verbindung testen** prüft das Konto. Der Hersteller hat keine lokale API: alles läuft über seine Cloud, und die Anmeldung hier meldet die Mobil-App ab (eine Sitzung pro Konto).
 
-## Verwendung
+## Geräte
 
-Die von der Integration gefundenen Geräte erscheinen in Gladys. Sie können sie zu Ihren Dashboards hinzufügen und in Ihren Szenen verwenden.
+Die Ventile (ein Gerät pro Ventilausgang: Schalter, Menge der letzten Bewässerung, Batterie) und die Sensoren (Boden- oder Luftfeuchtigkeit, Temperatur, Regen in mm, Batterie) erscheinen automatisch im Tab Entdeckung. Das Einschalten eines Ventils öffnet es für die konfigurierte Dauer.
 
-## Hilfe
+## Szenen und Dashboards
 
-Eine Frage oder ein Problem? Fragen Sie im [Forum der Gladys-Community](https://community.gladysassistant.com) oder eröffnen Sie ein Issue im [GitHub-Repository](https://github.com/gboulvin/gladys-homgar-rainpoint/issues).
+**Auslöser**: Bewässerung gestartet, Bewässerung beendet, Batterie schwach (nach Gerät filterbar). **Aktionen**: Bewässerung starten (Dauer in Minuten), Bewässerung stoppen, Geräte aktualisieren. **Widget** _Bewässerung_: Ventilstatus, Anzahl schwacher Batterien und Aktualisierungsknopf.
+
+## Einschränkungen
+
+- Nur Cloud: ohne Internet keine Steuerung.
+- Geräte mit dem neueren binären Statusformat (reine Bluetooth-Modelle und einige neue) werden noch nicht dekodiert und nicht aufgelistet.
+- Der Dekoder folgt der Home-Assistant-Integration; er wurde nicht an allen Modellen geprüft.
