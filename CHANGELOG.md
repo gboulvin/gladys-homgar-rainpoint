@@ -12,6 +12,16 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the HomGar / RainPoint integration, created from the Gladys JavaScript template.
+- HomGar / RainPoint cloud integration: valves (one device per port, on/off with the configured duration, last watering volume, battery) and soil, weather and rain probes found from the account.
+- Scene triggers `watering_started`, `watering_stopped` and `low_battery`; scene actions `start_watering`, `stop_watering` and `refresh_devices`; the `irrigation_status` dashboard widget.
+- Configuration action to test the connection; documentation and manifest texts in English, French, German and Spanish; a cover image.
+
+### Changed
+
+- The SDK is at its latest version (`@gladysassistant/integration-sdk` 0.16.1).
+
+### Removed
+
+- The template demo devices (weather, switch, light, plug, motion sensor, camera), the Open-Meteo example and their tests.
 
 [Unreleased]: https://github.com/gboulvin/gladys-homgar-rainpoint/commits/main
