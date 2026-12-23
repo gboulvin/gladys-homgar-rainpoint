@@ -17,6 +17,7 @@
 
 import { GladysIntegration, logger } from '@gladysassistant/integration-sdk';
 import { normalizeConfig } from './src/config.js';
+import { handleConnected } from './src/connection.js';
 import { createService, hasCredentials } from './src/service.js';
 import { createSceneActions } from './src/scenes.js';
 import { createWidgets, refreshWidgets } from './src/widgets.js';
@@ -108,10 +109,13 @@ gladys.onConfigUpdated(async (newConfig) => {
 });
 
 // --- Connection lifecycle ----------------------------------------------------
-gladys.on('connected', async () => {
-  config = normalizeConfig(await gladys.getConfig());
-  await sync(true);
-});
+handleConnected(
+  gladys,
+  (raw) => {
+    config = normalizeConfig(raw);
+  },
+  () => sync(true),
+);
 
 gladys.handleShutdown((signal) => {
   logger.info(`Received ${signal} -> graceful shutdown`);
